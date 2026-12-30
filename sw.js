@@ -1,5 +1,5 @@
 /* متجر جوجل — service worker */
-const V = 'joojle-store-v4';
+const V = 'joojle-store-v5';
 const SHELL = [
   './',
   'index.html',
@@ -8,7 +8,7 @@ const SHELL = [
   'assets/fonts.css',
   'assets/catalog.js',
   'assets/app.js',
-  'assets/logo.png',
+  'assets/logo-header.webp',
   'assets/fonts/kufi-arabic.woff2',
   'assets/fonts/kufi-latin.woff2',
   'assets/fonts/naskh-arabic.woff2',
