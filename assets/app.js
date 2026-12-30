@@ -197,6 +197,8 @@
     $('#cartBarCount').textContent = n;
     $('#cartBarTotal').innerHTML = moneyHtml(t) + ' ج.م';
     $('#cartTotal').innerHTML = moneyHtml(t) + ' ج.م';
+    var send = $('#sendBtn');
+    if (send) send.href = entries().length ? waLink(orderMessage()) : '#';
     renderCartList();
     syncBadges();
   }
