@@ -1,5 +1,5 @@
 /* متجر جوجل — service worker */
-const V = 'joojle-store-v1';
+const V = 'joojle-store-v3';
 const SHELL = [
   './',
   'index.html',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
 
   // بيانات الأصناف: الشبكة الأول، والكاش لو مفيش نت
-  if (url.pathname.endsWith('/data/items.json')) {
+  if (url.pathname.endsWith('/data/items.json') || url.pathname.endsWith('/assets/catalog.js')) {
     e.respondWith(
       fetch(req)
         .then((res) => {
@@ -50,17 +50,17 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // الباقي: الكاش الأول
+  // الباقي: الكاش فورًا مع تحديث في الخلفية (stale-while-revalidate)
   e.respondWith(
     caches.match(req).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
+      const fresh = fetch(req).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(V).then((c) => c.put(req, copy));
         }
         return res;
-      }).catch(() => caches.match('index.html'));
+      }).catch(() => null);
+      return hit || fresh || caches.match('index.html');
     })
   );
 });
