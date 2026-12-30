@@ -1,5 +1,5 @@
 /* متجر جوجل — service worker */
-const V = 'joojle-store-v3';
+const V = 'joojle-store-v4';
 const SHELL = [
   './',
   'index.html',
@@ -8,13 +8,15 @@ const SHELL = [
   'assets/fonts.css',
   'assets/catalog.js',
   'assets/app.js',
+  'assets/logo.png',
   'assets/fonts/kufi-arabic.woff2',
   'assets/fonts/kufi-latin.woff2',
   'assets/fonts/naskh-arabic.woff2',
   'assets/fonts/naskh-latin.woff2',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/favicon.svg',
+  'icons/program/icon-192.png',
+  'icons/program/icon-512.png',
+  'icons/program/icon-maskable-512.png',
+  'icons/program/favicon-48.png',
   'manifest.webmanifest'
 ];
 
