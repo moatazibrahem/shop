@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متجر جوجل — إلكترونيات وكاميرات الخارجة</title>
+<meta name="description" content="متجر جوجل في الخارجة: كاميرات مراقبة، أجهزة إنذار، رسيفرات ودش، إكسسوارات كمبيوتر وموبايل. اختار اللي محتاجه وابعته للمحل على واتساب.">
+<meta name="theme-color" content="#17140F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="متجر جوجل">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="assets/fonts/naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/kufi-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M20.2 20.2 16 16"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 10.4a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7.6H6.1"/><circle cx="9.4" cy="19.4" r="1.5"/><circle cx="17.6" cy="19.4" r="1.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.8h5v1.7M7 6.5l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h5a1.6 1.6 0 0 0 1.6-1.5l.9-12.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.5h2.9l1.4 3.6-2 1.4a11 11 0 0 0 5.3 5.3l1.4-2 3.6 1.4v2.9a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.5" y="7" width="12.5" height="10" rx="2.2"/><circle cx="8.6" cy="12" r="2.5"/><path d="M15 10.4 21 7.6v8.8l-6-2.8"/></symbol>
+  <symbol id="i-dvr" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="10.5" rx="2"/><circle cx="7" cy="10.2" r="1.2"/><path d="M11 10.2h7M7.5 18.8h9"/></symbol>
+  <symbol id="i-hdd" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 12h8"/><circle cx="17.4" cy="12" r="1.3"/></symbol>
+  <symbol id="i-cable" viewBox="0 0 24 24"><rect x="2.5" y="9" width="5" height="6" rx="1.2"/><rect x="16.5" y="9" width="5" height="6" rx="1.2"/><path d="M7.5 12h9"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4"/><path d="M6.5 7h11v4.6a5.5 5.5 0 0 1-11 0V7Z"/><path d="M12 17.1V21"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.3M12 18.7V21M3 12h2.3M18.7 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4M12 21V11"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v10m0 0 3.6-3.6M12 14l-3.6-3.6M5 17.5v1.2A1.8 1.8 0 0 0 6.8 20.5h10.4a1.8 1.8 0 0 0 1.8-1.8v-1.2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m0 18.15a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28"/></symbol>
+</svg>
+
+<header class="masthead">
+  <div class="wrap masthead__bar">
+    <a class="brand" href="./" aria-label="متجر جوجل — الرئيسية">
+      <span class="brand__name">جوجل</span>
+      <span class="brand__rule" aria-hidden="true"></span>
+      <span class="brand__tag">إلكترونيات · كاميرات · دش</span>
+    </a>
+    <a class="headphone" href="tel:+201118900863">
+      <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+      <span dir="ltr">0111 890 0863</span>
+    </a>
+  </div>
+  <p class="masthead__place">
+    <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
+    الخارجة · القلقان، بجوار عيادة حريز
+  </p>
+</header>
+
+<div class="dock" id="dock">
+  <div class="wrap dock__inner">
+    <label class="search">
+      <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off"
+             placeholder="دوّر على صنف، كود، أو ماركة" aria-label="بحث في المتجر">
+      <button type="button" class="search__clear" id="qClear" hidden aria-label="مسح البحث">
+        <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </label>
+    <button type="button" class="cartbtn" id="cartBtn" aria-label="سلة الطلب">
+      <svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>
+      <span class="cartbtn__count" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+  <nav class="cats" id="cats" aria-label="الأقسام"></nav>
+</div>
+
+<main id="main" class="wrap">
+  <div class="secthead">
+    <h1 id="sectTitle">كل الأصناف</h1>
+    <span class="secthead__count" id="sectCount" aria-live="polite"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="empty" id="empty" hidden>
+    <div class="empty__mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" class="i" width="34" height="34"><use href="#i-box"/></svg>
+    </div>
+    <h2>المتجر لسه بيتجهّز</h2>
+    <p>بنرتّب الأصناف والصور. في الوقت ده كلّمنا على واتساب وقوللنا محتاج إيه، وهنجهزهولك.</p>
+    <a class="btn btn--wa" id="emptyWa" href="#" target="_blank" rel="noopener">
+      <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>
+      كلّم المحل على واتساب
+    </a>
+  </section>
+
+  <p class="previewnote" id="previewNote" hidden>
+    الأصناف دي محمّلة على الجهاز ده للتجربة بس، مش المنشورة.
+  </p>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__col">
+      <span class="foot__name">جوجل</span>
+      <p>كاميرات مراقبة وأنظمة إنذار، رسيفرات ودش، إكسسوارات كمبيوتر وموبايل · وتركيب على إيد متخصصين.</p>
+    </div>
+    <div class="foot__col">
+      <a href="tel:+201118900863" dir="ltr" class="foot__link">0111 890 0863</a>
+      <a class="foot__link" href="https://wa.me/201118900863" target="_blank" rel="noopener">واتساب المحل</a>
+      <span class="foot__muted">الخارجة · القلقان، بجوار عيادة حريز</span>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <span>© <span id="year"></span> متجر جوجل</span>
+    <button type="button" class="install" id="installBtn" hidden>
+      <svg class="i" aria-hidden="true"><use href="#i-install"/></svg>
+      ثبّت المتجر على الموبايل
+    </button>
+    <a class="foot__manage" href="import.html">إدارة الأصناف</a>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartBar" hidden>
+  <button type="button" class="cartbar__btn" id="cartBarBtn">
+    <span class="cartbar__n" id="cartBarCount">0</span>
+    <span class="cartbar__label">سلة الطلب</span>
+    <span class="cartbar__total" id="cartBarTotal">0 ج.م</span>
+  </button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" tabindex="-1" aria-labelledby="drawerTitle" aria-modal="true" role="dialog" hidden>
+  <div class="drawer__head">
+    <h2 id="drawerTitle">سلة الطلب</h2>
+    <button type="button" class="iconbtn" id="drawerClose" aria-label="قفل السلة">
+      <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body" id="cartList"></div>
+  <div class="drawer__foot">
+    <div class="drawer__sum">
+      <span>الإجمالي</span>
+      <strong id="cartTotal">0 ج.م</strong>
+    </div>
+    <p class="drawer__note">الطلب بيتبعت للمحل على واتساب. الدفع والتوصيل بيتفق عليه مع المحل — مفيش دفع أونلاين.</p>
+    <a class="btn btn--wa btn--block" id="sendBtn" href="#" target="_blank" rel="noopener">
+      <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>
+      ابعت الطلب على واتساب
+    </a>
+  </div>
+</aside>
+
+<div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden>
+  <button type="button" class="sheet__x iconbtn" id="sheetClose" aria-label="قفل">
+    <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
+  <div class="sheet__media" id="sheetMedia"></div>
+  <div class="sheet__body">
+    <span class="sheet__cat" id="sheetCat"></span>
+    <h2 class="sheet__name" id="sheetName"></h2>
+    <p class="sheet__code" id="sheetCode"></p>
+    <div class="sheet__price"><strong id="sheetPrice"></strong><span>ج.م</span><em id="sheetUnit"></em></div>
+    <p class="sheet__stock" id="sheetStock"></p>
+    <div class="qty" id="sheetQty">
+      <button type="button" class="qty__b" data-step="-1" aria-label="تقليل"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <output class="qty__v" id="sheetQtyVal">1</output>
+      <button type="button" class="qty__b" data-step="1" aria-label="زيادة"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+    <button type="button" class="btn btn--primary btn--block" id="sheetAdd">ضيف للسلة</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

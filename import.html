@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إدارة أصناف المتجر — جوجل</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17140F">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .admin__main{max-width:720px;padding-top:26px;padding-bottom:60px}
+  .admin h1{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.3}
+  .lede{font-size:13px;color:var(--muted);line-height:1.85;margin:8px 0 22px}
+  .drop{
+    display:block;padding:26px 18px;text-align:center;
+    background:var(--card);border:1.5px dashed var(--line-strong);border-radius:18px;
+    cursor:pointer;transition:border-color .18s ease,background .18s ease;
+  }
+  .drop:hover,.drop.is-over{border-color:var(--accent);background:var(--paper-2)}
+  .drop__icon{width:46px;height:46px;margin:0 auto 10px;display:grid;place-items:center;
+    border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+  .drop__t{font-size:13.5px;font-weight:600}
+  .drop__s{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .steps{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .steps li{position:relative;padding-inline-start:30px;font-size:12.5px;color:var(--ink-soft);line-height:1.8}
+  .steps li::before{
+    content:counter(s);counter-increment:s;
+    position:absolute;inset-inline-start:0;top:2px;
+    width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--ink);color:var(--paper);font-size:11px;font-weight:700;
+  }
+  .steps{counter-reset:s}
+  .panel{margin-top:22px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+  .stat{padding:12px;border-radius:12px;background:var(--paper);text-align:center}
+  .stat b{display:block;font-size:20px;font-weight:700}
+  .stat span{font-size:11px;color:var(--muted)}
+  .admin .btn{height:46px;font-size:13.5px}
+  .actions{display:grid;gap:9px;margin-top:6px}
+  .btn--ghost{background:var(--card);color:var(--ink);border:1px solid var(--line-strong)}
+  .btn--ghost:hover{border-color:var(--ink)}
+  details{margin-top:14px;font-size:12px;color:var(--muted)}
+  details summary{cursor:pointer;font-weight:600;color:var(--ink-soft)}
+  details ul{margin:8px 0 0;padding-inline-start:18px;line-height:1.9;max-height:220px;overflow:auto}
+  .ok{color:var(--ok);font-size:12.5px;margin-top:10px}
+  .warn{color:var(--accent);font-size:12px;margin-top:10px;line-height:1.8}
+  .masthead--sm{padding:18px 0 16px}
+  .masthead--sm .brand__name{font-size:30px}
+  .backlink{font-size:12px;color:rgba(246,241,231,.7);border-bottom:1px solid rgba(246,241,231,.25)}
+</style>
+</head>
+<body class="admin">
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4M12 21V11"/></symbol>
+</svg>
+
+<header class="masthead masthead--sm">
+  <div class="wrap masthead__bar">
+    <div class="brand">
+      <span class="brand__name">جوجل</span>
+      <span class="brand__rule"></span>
+      <span class="brand__tag">إدارة أصناف المتجر</span>
+    </div>
+    <a class="backlink" href="./">رجوع للمتجر</a>
+  </div>
+</header>
+
+<main class="wrap admin__main">
+  <h1>ارفع ملف أصناف المحل</h1>
+  <p class="lede">
+    الملف بيطلع من برنامج المحل: تصدير الأصناف ← ملف اسمه <bdi>store-items-YYYY-MM-DD.json</bdi>.
+    هنا تقدر تشوف الأصناف على جهازك وتنزّل ملف المتجر الجاهز.
+  </p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <div class="drop__icon">
+      <svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-box"/></svg>
+    </div>
+    <div class="drop__t">اختار ملف الأصناف من الموبايل</div>
+    <div class="drop__s">أو اسحب الملف وارميه هنا</div>
+  </label>
+
+  <ol class="steps">
+    <li>من برنامج المحل: الأصناف ← تصدير ← احفظ الملف على الموبايل.</li>
+    <li>ارجع هنا واختار الملف من مكان التنزيلات.</li>
+    <li>راجع الأرقام، وبعدين «استخدم الأصناف على الجهاز ده» تشوف المتجر بيهم، أو «نزّل ملف المتجر» تبعتلي الملف أنشر بيه.</li>
+  </ol>
+
+  <section class="panel" id="panel" hidden>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>إجمالي في الملف</span></div>
+      <div class="stat"><b id="sShown">0</b><span>هيظهر في المتجر</span></div>
+      <div class="stat"><b id="sNoPrice">0</b><span>بدون سعر</span></div>
+      <div class="stat"><b id="sNoImg">0</b><span>بدون صورة</span></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn--primary btn--block" id="useLocal">استخدم الأصناف على الجهاز ده</button>
+      <button type="button" class="btn btn--ghost btn--block" id="download">نزّل ملف المتجر (items.json)</button>
+      <button type="button" class="btn btn--ghost btn--block" id="clear">امسح النسخة المحلية</button>
+    </div>
+    <p class="ok" id="status" hidden></p>
+    <div id="notes"></div>
+  </section>
+</main>
+
+<script src="assets/catalog.js"></script>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var LS = 'joojle.catalog.v1';
+  var parsed = null, raw = null;
+
+  function stat(id, v){ $(id).textContent = v; }
+
+  function handle(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var data;
+      try { data = JSON.parse(reader.result); }
+      catch(e){ $('#panel').hidden = false; $('#notes').innerHTML = '<p class="warn">الملف مش JSON صالح. اتأكد إنه ملف التصدير من البرنامج.</p>'; return; }
+      raw = data;
+      parsed = Catalog.normalizeCatalog(data);
+      var items = parsed.items;
+      $('#panel').hidden = false;
+      stat('#sTotal', parsed.stats.total);
+      stat('#sShown', items.length);
+      stat('#sNoPrice', parsed.stats.noPrice.length);
+      stat('#sNoImg', items.filter(function(i){ return !i.img; }).length);
+
+      var html = '';
+      if (!items.length) {
+        html += '<p class="warn">مفيش أصناف بسعر صالح في الملف. المتجر بيعرض الأصناف اللي سعرها أكبر من صفر بس.</p>';
+      }
+      if (parsed.stats.noPrice.length) {
+        html += '<details><summary>' + parsed.stats.noPrice.length + ' صنف بدون سعر (مش هيظهروا)</summary><ul>' +
+          parsed.stats.noPrice.map(function(n){ return '<li>' + n.replace(/[<>&]/g,'') + '</li>'; }).join('') + '</ul></details>';
+      }
+      var noImg = items.filter(function(i){ return !i.img; });
+      if (noImg.length) {
+        html += '<details><summary>' + noImg.length + ' صنف بدون صورة</summary><ul>' +
+          noImg.map(function(i){ return '<li>' + i.name.replace(/[<>&]/g,'') + '</li>'; }).join('') + '</ul></details>';
+      }
+      $('#notes').innerHTML = html;
+      $('#status').hidden = true;
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  $('#file').addEventListener('change', function(e){
+    if (e.target.files && e.target.files[0]) handle(e.target.files[0]);
+  });
+  var drop = $('#drop');
+  ['dragenter','dragover'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('is-over'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('is-over'); });
+  });
+  drop.addEventListener('drop', function(e){
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]);
+  });
+
+  $('#useLocal').addEventListener('click', function(){
+    if (!parsed) return;
+    localStorage.setItem(LS, JSON.stringify({ updated_at: parsed.updated_at, items: parsed.items }));
+    $('#status').hidden = false;
+    $('#status').textContent = 'تمام — الأصناف محفوظة على الجهاز. افتح المتجر وهتلاقيها ظاهرة.';
+  });
+
+  $('#download').addEventListener('click', function(){
+    if (!parsed) return;
+    var body = JSON.stringify({
+      updated_at: new Date().toISOString().slice(0,10),
+      currency: 'EGP',
+      items: parsed.items
+    }, null, 1);
+    var blob = new Blob([body], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'items.json';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    $('#status').hidden = false;
+    $('#status').textContent = 'اتنزّل ملف items.json — ابعتهولنا وننشره في المتجر.';
+  });
+
+  $('#clear').addEventListener('click', function(){
+    localStorage.removeItem(LS);
+    $('#status').hidden = false;
+    $('#status').textContent = 'اتمسحت النسخة المحلية من الجهاز.';
+  });
+})();
+</script>
+</body>
+</html>
