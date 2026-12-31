@@ -1,5 +1,5 @@
 /* متجر جوجل — service worker */
-const V = 'joojle-store-v5';
+const V = 'joojle-store-v6';
 const SHELL = [
   './',
   'index.html',
